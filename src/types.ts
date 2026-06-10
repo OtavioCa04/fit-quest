@@ -1,0 +1,90 @@
+import type { Request, Response } from "express";
+
+export type Intensity = "Leve" | "Moderado" | "Intenso";
+
+export type UserRow = {
+  id: number;
+  name: string;
+  username: string;
+  email: string;
+  phone: string | null;
+  bio: string | null;
+  avatar_data: string | null;
+  xp: number;
+  level: number;
+  streak: number;
+  password_hash: string;
+  created_at: Date;
+};
+
+export type WorkoutRow = {
+  id: number;
+  user_id: number;
+  type: string;
+  date: string | Date;
+  start_time: string;
+  end_time: string;
+  intensity: Intensity;
+  detail: string;
+  xp: number;
+  created_at: Date;
+};
+
+export interface UserAccount {
+  id: number;
+  name: string;
+  username: string;
+  email: string;
+  phone: string;
+  bio: string;
+  avatarData: string;
+  xp: number;
+  level: number;
+  streak: number;
+  totalWorkouts: number;
+  achievementsCount: number;
+  maxXp: number;
+  createdAt: string;
+}
+
+export interface Workout {
+  id: number;
+  userId: number;
+  type: string;
+  date: string;
+  startTime: string;
+  endTime: string;
+  intensity: Intensity;
+  detail: string;
+  xp: number;
+}
+
+export interface Achievement {
+  id: string;
+  title: string;
+  progress: number;
+  target: number;
+  label: string;
+  description: string;
+  unlocked: boolean;
+}
+
+export interface DashboardData {
+  user: UserAccount;
+  workouts: Workout[];
+  achievements: Achievement[];
+}
+
+export type AuthenticatedHandler = (req: Request, res: Response, user: UserRow) => Promise<void>;
+
+export type Screen =
+  | "login"
+  | "register"
+  | "home"
+  | "achievements"
+  | "missions"
+  | "workout"
+  | "profile";
+
+export type AuthResponse = DashboardData & { token: string };
+export type WorkoutResponse = DashboardData & { workout: Workout };
